@@ -30,9 +30,11 @@ cat arch/arm/boot/zImage arch/arm/boot/dts/mmp2-olpc-xo-1-75.dtb |xxd |
 
 ## Prepare a SD card
 
+(...or a USB storage for that matter. You'll just need to adjust the `root=` in the DTS.)
+
 You need to have an active VFAT or EXT4 partition with `/boot`. It's easiest to have just a single large EXT4 partition. Note that I've seen OpenFirmware crash when dealing with some EXT4 features (don't remember the details, sorry). I recommend you disable them: `mkfs.ext4 -O ^64bit,^extent /dev/mmcblk0p1`
 
-Copy the kernel to your `/boot`: `cp arch/arm/boot/zImage-olpc /mnt/boot/zImage`.
+Copy your favorite Linux distro to the SD card and place the built kernel with DTB appended into `/boot`: `cp arch/arm/boot/zImage-olpc /mnt/boot/zImage`.
 
 Prepare the boot script:
 
@@ -41,7 +43,7 @@ $ cat >/mnt/boot/olpc.fth <<EOF
 \ OLPC XO-1.75 boot script
 
 visible unfreeze   \ Enable the DCON
-" last:\boot\Image" to boot-device
+" last:\boot\zImage" to boot-device
 boot
 EOF
 ```
