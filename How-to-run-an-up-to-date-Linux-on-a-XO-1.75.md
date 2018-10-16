@@ -10,7 +10,7 @@ The `ARM: dts: add OLPC XO 1.75 machine` commit's message contains a good descri
 2. Configure: `make ARCH=arm CROSS_COMPILE=arm-linux-gnu- olpc_xo175_defconfig`
 3. Build `make -j ARCH=arm CROSS_COMPILE=arm-linux-gnu-`
 
-## Append the DTB to the device tree
+## Append the DTB to the image
 
 You also need to change the zImage size to account for the appended DTB, otherwise it won't load:
 
