@@ -49,3 +49,7 @@ EOF
 ```
 
 ## Done
+
+Most of the patches that have been posted for review: https://lore.kernel.org/patchwork/bundle/lkundrak/OLPC%20XO%201.75/
+
+Your feedback is welcome, and much needed!
